@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* 页面元素垂直排列 */
+    min-height: 100vh;
+    align-items: center;
+}
+
+/* 用户信息部分 */
+.user-info {
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 左右两端对齐 */
+    background-color: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    width: 96%;
+    box-sizing: border-box; /* 包含内边距在宽度中 */
+    border-radius: 7px
+}
+
+/* 提示信息区域 */
+.message {
+    flex: 1; /* 自动填充剩余空间 */
+    font-size: 16px;
+    color: #333;
+}
+
+/* 头像样式 */
+.avatar {
+    width: 50px; /* 固定头像大小 */
+    height: 50px;
+    border-radius: 50%; /* 圆形头像 */
+    margin-right: 15px;
+}
+
+
+/* 按钮样式 */
+.btn {
+    padding: 8px 16px;
+    background-color: #d58956;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    background-color: #686868;
+}
+
+.Prompt{
+    position: fixed;
+    z-index: 9999;
+    bottom: 90px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    text-align: center; /* 确保文本居中 */
+    color: #c20000;
+    font-size: 20px;
+    font-weight: bold;
+}

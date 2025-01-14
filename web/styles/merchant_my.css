@@ -1,0 +1,67 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* 页面元素垂直排列 */
+    min-height: 100vh;
+    align-items: center;
+}
+
+/* 用户信息部分 */
+.special-shop-info{
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    background-color: #fff;
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    width: 96%;
+    box-sizing: border-box; /* 包含内边距在宽度中 */
+    border-radius: 7px;
+    margin-bottom: 17px;
+}
+
+.shop-info-container{
+    width: 96%;
+    display: block;
+    justify-content: center;
+    align-items: center; /* 垂直居中 */
+    box-sizing: border-box; /* 包含内边距在宽度中 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin: 10px;
+    border-radius: 7px;
+}
+
+.shop-info{
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 8px 10px;
+    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
+    width: 98%;
+    box-sizing: border-box;
+    border-radius: 4px;
+    margin: 8px;
+    height: 50px;
+    font-size: 18px;
+}
+
+.shop-info:hover{
+    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* 头像样式 */
+.shopLogo {
+    width: 70px; /* 固定头像大小 */
+    height: 70px;
+    border-radius: 50%; /* 圆形头像 */
+    margin-right: 15px;
+}
+
+p {
+    font-size: 25px;
+    color: #333;
+    font-weight: bold;
+    margin-left: 7px;
+    margin-top: 7px;
+    margin-bottom: 7px;
+}

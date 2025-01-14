@@ -1,0 +1,216 @@
+.header {
+    display: flex;
+    justify-content: space-between; /* 使标题和关闭按钮分别位于两侧 */
+    align-items: center; /* 垂直居中 */
+    margin-bottom: 7px;
+}
+
+h2 {
+    margin: 0;
+    color: #333;
+    text-align: center;
+    flex-grow: 1;
+}
+/* 感叹号样式 */
+.warning-icon {
+    font-size: 20px;
+    color: #aaa;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 11px;
+    position: relative;
+}
+
+.warning-icon:hover {
+    color: black;
+}
+
+/* 当鼠标悬浮时显示提示文本 */
+.warning-icon:hover::after {
+    content: "成为商家后您的消息、购物车、订单都会被清空哦";
+    position: absolute;
+    padding: 0;
+    font-size: 12px;
+    color: gray;
+    bottom: 100%;
+    left: 0;
+    width: max-content;
+    white-space: nowrap;
+    margin-bottom: 7px;
+}
+
+/* 关闭按钮样式 */
+.merchant-close,
+.add-address-close,
+.operate-close,
+.show-address-close,
+.member-close {
+    color: #aaa;
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 1px;
+}
+
+.merchant-close:hover,
+.merchant-close:focus,
+.add-address-close:hover,
+.add-address-close:focus,
+.operate-close:hover,
+.operate-close:focus,
+.show-address-close:hover,
+.show-address-close:focus,
+.member-close:hover,
+.member-close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* 修改textarea样式 */
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical; /* 允许用户垂直调整大小 */
+    white-space: pre-wrap; /* 支持换行 */
+    overflow-wrap: break-word; /* 超过宽度时换行 */
+}
+
+
+
+.form-group input[type="submit"] {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #d58956;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.form-group input[type="submit"]:hover {
+    background-color: #686868;
+}
+
+.submit-row {
+    display: flex;
+    justify-content: flex-end; /* 登录按钮右对齐 */
+    margin-bottom: -10px;
+}
+
+.special-submit-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: -10px;
+}
+
+
+
+span {
+    display: block;
+    margin-block: auto;
+    text-align: center;
+}
+
+.address-row {
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    margin: 10px auto; /* 水平居中，同时添加上下外边距 */
+    padding: 10px; /* 根据需要添加内边距 */
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 5px; /* 圆角效果 */
+    height: auto;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px; /* 为每个信息项添加底部间距 */
+}
+
+.info-item strong {
+    margin-right: 5px; /* 在标签和信息之间添加一些间距 */
+}
+.info-row:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 鼠标悬浮时阴影效果加重 */
+}
+
+.logout-btn,
+.add-address{
+    width: 100%;
+    background-color: #d58956;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 16px;
+    border: none;
+    height: 33px;
+}
+
+.logo-form-group {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    margin-bottom: 7px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+/* 弹窗样式 */
+.modal {
+    display: none; /* 默认不显示 */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+
+}
+
+/* 弹窗内容样式 */
+.modal-content {
+    position: absolute;
+    background-color: #fefefe;
+    padding: 20px;
+    border: 2px solid #888;
+    border-radius: 17px; /* 圆角效果 */
+    width: 80%;
+    max-width: 400px; /* 限制弹窗的最大宽度 */
+    margin-top: -20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+

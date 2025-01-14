@@ -1,0 +1,172 @@
+/* 弹窗样式 */
+.modal {
+    display: none; /* 默认不显示 */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+/* 弹窗内容样式 */
+.modal-content {
+    position: absolute;
+    background-color: #fefefe;
+    padding: 20px;
+    border: 2px solid #888;
+    border-radius: 17px; /* 圆角效果 */
+    width: 80%;
+    max-width: 400px; /* 限制弹窗的最大宽度 */
+    margin-top: -66px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between; /* 使标题和关闭按钮分别位于两侧 */
+    align-items: center; /* 垂直居中 */
+    margin-bottom: 7px;
+}
+
+.categoryName,
+h2 {
+    margin: 0;
+    color: #333;
+    text-align: center;
+    flex-grow: 1;
+    margin-left: 20px;
+}
+
+span {
+    display: block;
+    margin-block: auto;
+    text-align: center;
+}
+
+.subcategory-close,
+.category-close{
+    color: #aaa;
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 1px;
+}
+
+.subcategory-close:hover,
+.subcategory-close:focus,
+.category-close:hover,
+.category-close:focus{
+    color: black;
+    text-decoration: none;
+}
+
+.categories-container{
+    display: flex;
+    flex-wrap: wrap;
+
+}
+
+.subcategory-card,
+.category-card{
+    position: relative;
+    margin: 8px;
+    padding: 7px;
+    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.subcategory-card{
+    height: 30px;
+}
+
+.subcategory-card:hover,
+.category-card:hover{
+    box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.subcategory-card p,
+.category-card p{
+    font-size: 16px; /* 设置字体大小 */
+    font-weight: normal; /* 设置字体粗细为正常 */
+    margin: 0; /* 去掉段落的默认外边距 */
+    text-align: center; /* 文字居中 */
+    color: #333; /* 设置文字颜色 */
+}
+.subcategory-card p{
+    font-size: 19px;
+}
+.button-container {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.delete-button,
+.edit-button{
+    width: 15px; /* 设置按钮的宽度 */
+    height: 15px; /* 设置按钮的高度，使其为正方形 */
+    background: #abb9c7 none;
+    color: white; /* 设置按钮文字的颜色 */
+    border: none; /* 去掉边框 */
+    border-radius: 50%; /* 使按钮变为圆形 */
+    display: flex; /* 使用 flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+}
+
+.delete-button:hover,
+.edit-button:hover{
+    background-color: #0056b3; /* 鼠标悬停时更改背景颜色 */
+}
+
+
+.delete-button{
+    font-size: 12px;
+}
+
+.edit-button{
+    font-size: 11px;
+    font-weight: bold;
+
+}
+
+.edit-action:hover {
+    background-color: #4caf50; /* 编辑按钮悬停颜色 */
+    color: white;
+}
+
+.delete-action:hover {
+    background-color: #f44336; /* 删除按钮悬停颜色 */
+    color: white;
+}
+
+.add-subcategory-button {
+    width: 40px; /* 设置按钮的宽度 */
+    height: 40px; /* 设置按钮的高度，使其为正方形 */
+    background-color: #007bff; /* 设置按钮的背景颜色 */
+    color: white; /* 设置按钮文字的颜色 */
+    border: none; /* 去掉边框 */
+    border-radius: 50%; /* 使按钮变为圆形 */
+    display: flex; /* 使用 flex 布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    font-size: 35px; /* 设置按钮文字大小 */
+    cursor: pointer; /* 鼠标移上去显示为可点击状态 */
+    margin: 0 auto; /* 将按钮水平居中 */
+    position: relative; /* 可选：为之后定位做准备 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 添加阴影效果 */
+}
+
+.add-subcategory-button:hover {
+    background-color: #0056b3; /* 鼠标悬停时更改背景颜色 */
+}
