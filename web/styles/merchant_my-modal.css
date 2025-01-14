@@ -81,8 +81,20 @@ span {
     border-radius: 4px;
 }
 
-.subcategory-card{
+.subcategory-card
+{
     height: 30px;
+}
+
+.subcategory-name {
+    height: 148%;
+    margin-top: -7px;
+    align-self: center;
+    width: 104%;
+    margin-left: -7px;
+    font-size: 16px; /* 设置字体大小 */
+    text-align: center; /* 文字居中 */
+    color: #333; /* 设置文字颜色 */
 }
 
 .subcategory-card:hover,

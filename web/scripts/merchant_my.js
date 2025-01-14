@@ -46,16 +46,18 @@ window.onload = function() {
 
 
                 var deleteModal = document.getElementById("deleteSubcategoryModal");
-                let subcategoryToDelete = null;
                 var confirmButton = document.getElementById("confirmDeleteButton");
                 var cancelButton = document.getElementById("cancelDeleteButton");
 
-                document.querySelectorAll(".delete-button").forEach(button => {
-                    button.addEventListener("click", function () {
-                        const currentId = button.getAttribute("data-id"); // 当前卡片 IDsubcategoryModal.style.display = "none";
+                var deleteButtons = document.querySelectorAll(".delete-button");
+                deleteButtons.forEach(function (deletebutton)  {
+                    deletebutton.addEventListener("click", function () {
+                        const subcategoryCard = deletebutton.closest(".subcategory-card");
+                        // 从父元素中获取 data-id
+                        const currentIdForDelete = subcategoryCard.getAttribute("data-id");
                         deleteModal.style.display = "block";
                         confirmButton.onclick = function (){
-                            deleteSubcategory(currentId); // 使用闭包保存的 ID
+                            deleteSubcategory(currentIdForDelete);
                             deleteModal.style.display = "none";
                         }
                         cancelButton.onclick = function (){
@@ -64,11 +66,48 @@ window.onload = function() {
                     });
                 });
 
-                function deleteSubcategory(id) {
-                    const xhr = new XMLHttpRequest();
-                    xhr.open("POST", "/deleteSubcategory", true);
-                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                var editButtons = document.querySelectorAll(".edit-button");
+                editButtons.forEach(function (editbutton)  {
+                    editbutton.addEventListener("click", function () {
+                        const subcategoryCard = editbutton.closest(".subcategory-card");
+                        const currentIdForEdit = subcategoryCard.getAttribute("data-id");
 
+                        var subcategoryNameText =subcategoryCard.querySelector("p");
+                        var subcategoryNameInput = subcategoryCard.querySelector(".subcategory-name");
+                        subcategoryNameText.style.display = "none";
+                        subcategoryNameInput.style.display = "block";
+
+                        subcategoryNameInput.onkeypress = function(event) {
+                            if (event.keyCode === 13) {
+                                event.preventDefault();
+                                const newName = subcategoryNameInput.value.trim();
+
+                                saveChanges(currentIdForEdit, newName);
+                                subcategoryNameText.textContent = newName;
+                                subcategoryNameText.style.display = "block";
+                                subcategoryNameInput.style.display = "none";
+                            }
+                        };
+
+                        subcategoryNameInput.onblur = function() {
+                            const newName = subcategoryNameInput.value.trim();
+
+                            saveChanges(currentIdForEdit, newName);
+
+                            // 更新 UI
+                            subcategoryNameText.textContent = newName;
+                            subcategoryNameText.style.display = "block";
+                            subcategoryNameInput.style.display = "none";
+                        };
+                    });
+                });
+
+                function deleteSubcategory(id) {
+                    console.log(id);
+                    const xhr = new XMLHttpRequest();
+                    xhr.open("POST", "http://localhost:8080/Curriculum_war_exploded/deleteSubcategory", true);
+                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                    console.log(id);
                     xhr.onreadystatechange = function () {
                         if (xhr.readyState === 4 && xhr.status === 200) {
                             console.log(xhr.responseText);
@@ -83,6 +122,32 @@ window.onload = function() {
 
                     xhr.send("id=" + encodeURIComponent(id));
                 }
+
+                function saveChanges(currentIdForEdit, newName) {
+                    // 检查名称是否有效
+                    if (!newName.trim()) {
+                        alert("子分类名称不能为空！");
+                        return;
+                    }
+
+                    // 调用后端 API 更新名称
+                    const xhr = new XMLHttpRequest();
+                    xhr.open("POST", "http://localhost:8080/Curriculum_war_exploded/editSubcategory", true);
+                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+                    xhr.onreadystatechange = function () {
+                        if (xhr.readyState === 4) {
+                            if (xhr.status === 200 && xhr.responseText === "更新成功") {
+                                console.log("更新成功");
+                            } else {
+                                alert("更新失败，请重试！");
+                            }
+                        }
+                    };
+
+                    xhr.send("id=" + encodeURIComponent(currentIdForEdit) + "&name=" + encodeURIComponent(newName));
+                }
+
 
                 window.onclick = function(event) {
                     if (event.target === subcategoryModal) {

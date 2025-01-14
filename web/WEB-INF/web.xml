@@ -44,14 +44,6 @@
         <url-pattern>/merchant</url-pattern>
     </servlet-mapping>
 
-    <servlet>
-        <servlet-name>DeleteSubcategoryServlet</servlet-name>
-        <servlet-class>Curriculum.DeleteSubcategoryServlet</servlet-class>
-    </servlet>
 
-    <servlet-mapping>
-        <servlet-name>DeleteSubcategoryServlet</servlet-name>
-        <url-pattern>/DeleteSubcategoryServlet</url-pattern>
-    </servlet-mapping>
 
 </web-app>

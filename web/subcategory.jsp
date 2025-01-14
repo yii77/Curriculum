@@ -79,7 +79,7 @@
             for (Map<String, Object> subcategory : subcategories) {
         %>
             <div class="subcategory-card" data-id="<%= subcategory.get("id") %>"  >
-                <input type="hidden" class="subcategory-name" value="<%= (String) subcategory.get("name") %>" />
+                <input type="text" id="subcategoryname-input" class="subcategory-name" value="<%= (String) subcategory.get("name") %>" style="display:none;">
                 <p><%= (String) subcategory.get("name") %></p>
                 <div class="button-container">
                     <button class="delete-button">一</button>

@@ -28,15 +28,6 @@ public class LoginServlet extends HttpServlet {
                 HttpSession session = request.getSession();
                 session.setAttribute("userId", userId);
                 session.setAttribute("account",account);
-                // 判断是否是商家
-                boolean isMerchant = checkMerchant(conn, userId,session);
-                if(isMerchant){
-                    response.sendRedirect("merchant_order.jsp");
-                    return;
-                }
-
-                // 判断是否是会员
-                boolean isMember = checkMember(conn, userId);
 
                 if ("on".equals(savePassword)) {
                     Cookie accountCookie = new Cookie("accountCookie", account);
@@ -66,6 +57,18 @@ public class LoginServlet extends HttpServlet {
                     response.addCookie(usernameCookie);
                     response.addCookie(passwordCookie);
                 }
+
+                // 判断是否是商家
+                boolean isMerchant = checkMerchant(conn, userId,session);
+                if(isMerchant){
+                    response.sendRedirect("merchant_order.jsp");
+                    return;
+                }
+
+                // 判断是否是会员
+                boolean isMember = checkMember(conn, userId);
+
+
                 if(isMember){
                     String sql = "SELECT nickname, avatar FROM members WHERE user_id = ?";
                     PreparedStatement stmtForInformation = conn.prepareStatement(sql);
