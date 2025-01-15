@@ -1,115 +1,89 @@
-<%-- merchant_management.jsp --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="Curriculum.GetConnection" %>
 <%@ page import="java.sql.*" %>
-<%@ page import="java.util.Map" %>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.ArrayList" %>
-<%@ page import="java.util.List" %>
+<%@ page import="java.util.*" %>
 <html>
 <head>
     <title>商品管理</title>
     <link rel="stylesheet" href="styles/merchant_management.css">
-    <script src="scripts/merchant_management.js"></script>
-    <style>
-        /* 侧边栏样式 */
-        .sidebar {
-            height: 100%;
-            width: 250px;
-            position: fixed;
-            z-index: 1;
-            top: 0;
-            left: 0;
-            background-color: #f1f1f1;
-            overflow-x: hidden;
-            padding-top: 16px;
-        }
-
-        .sidebar a {
-            padding: 6px 8px 6px 16px;
-            text-decoration: none;
-            font-size: 20px;
-            color: #818181;
-            display: block;
-        }
-
-        .sidebar a:hover {
-            color: black;
-        }
-
-        .main-content {
-            margin-left: 250px; /* 侧边栏的宽度 */
-            padding: 20px;
-        }
-
-        /* 横向导航栏样式 */
-        .horizontal-nav {
-            background-color: #fccf58;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .horizontal-nav a {
-            float: left;
-            display: block;
-            color: #818181;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-        }
-
-        .horizontal-nav a:hover {
-            background-color: #fccf58;
-            color: black;
-        }
-    </style>
+    <script src="scripts/merchant_management.js" defer></script>
 </head>
 <body>
-<h1>商品管理</h1>
-<p>这是商品管理页面。</p>
 
 <%
+    int userId = (int) session.getAttribute("userId");
+
     List<Map<String, Object>> categories = new ArrayList<>();
     List<Map<String, Object>> subcategories = new ArrayList<>();
-    ResultSet rs = null;
-    PreparedStatement pstmt = null;
+    List<Map<String, Object>> products = new ArrayList<>();
     Connection conn = null;
+
+    String subcategoriesQuery = "SELECT DISTINCT category_id FROM subcategories WHERE merchant_id = ?";
+    String categoriesQuery = "SELECT id, name FROM categories WHERE id = ?";
+    String productsQuery = "SELECT id, name, price, description, images FROM products WHERE merchant_id = ? AND subcategory_id = ?";
     try {
         conn = GetConnection.getConnection();
-
         // 获取所有分类
-        pstmt = conn.prepareStatement("SELECT id, name FROM categories");
-        rs = pstmt.executeQuery();
-        while (rs.next()) {
-            Map<String, Object> category = new HashMap<>();
-            category.put("id", rs.getInt("id"));
-            category.put("name", rs.getString("name"));
-            categories.add(category);
+        PreparedStatement pstmt1 = conn.prepareStatement(subcategoriesQuery);
+        pstmt1.setInt(1, userId);
+        ResultSet rs1 = pstmt1.executeQuery();
+        Set<Integer> categoryIds = new HashSet<>();
+        while (rs1.next()) {
+            categoryIds.add(rs1.getInt("category_id"));
+        }
+        rs1.close();
+        pstmt1.close();
+
+        PreparedStatement pstmt2 = conn.prepareStatement(categoriesQuery);
+        for (Integer categoryId : categoryIds) {
+            pstmt2.setInt(1, categoryId);
+            ResultSet rs2 = pstmt2.executeQuery();
+
+            while (rs2.next()) {
+                Map<String, Object> category = new HashMap<>();
+                category.put("id", rs2.getInt("id"));
+                category.put("name", rs2.getString("name"));
+                categories.add(category);
+            }
+            rs2.close();
+        }
+        pstmt2.close();
+
+        PreparedStatement pstmt3 = conn.prepareStatement("SELECT id, name, category_id FROM subcategories WHERE merchant_id = ?");
+        pstmt3.setInt(1, userId);
+        try (ResultSet rs3 = pstmt3.executeQuery()) {
+            while (rs3.next()) {
+                Map<String, Object> subcategory = new HashMap<>();
+                subcategory.put("id", rs3.getInt("id"));
+                subcategory.put("name", rs3.getString("name"));
+                subcategory.put("category_id", rs3.getInt("category_id"));
+                subcategories.add(subcategory);
+            }
         }
 
-        // 获取所有子分类
-        pstmt = conn.prepareStatement("SELECT id, name, category_id FROM subcategories");
-        rs = pstmt.executeQuery();
-        while (rs.next()) {
-            Map<String, Object> subcategory = new HashMap<>();
-            subcategory.put("id", rs.getInt("id"));
-            subcategory.put("name", rs.getString("name"));
-            subcategory.put("category_id", rs.getInt("category_id"));
-            subcategories.add(subcategory);
+        PreparedStatement pstmt4 = conn.prepareStatement(productsQuery);
+        pstmt4.setInt(1, userId);
+        pstmt4.setInt(2, -1); // 默认查询一个不可能的 subcategory_id，避免初次加载时获取数据
+        try (ResultSet rs = pstmt4.executeQuery()) {
+            while (rs.next()) {
+                Map<String, Object> product = new HashMap<>();
+                product.put("id", rs.getInt("id"));
+                product.put("name", rs.getString("name"));
+                product.put("price", rs.getBigDecimal("price"));
+                product.put("description", rs.getString("description"));
+                product.put("images", rs.getString("images"));
+                products.add(product);
+            }
         }
     } catch (SQLException e) {
         throw new RuntimeException(e);
-    } finally {
-        if (rs != null) rs.close();
-        if (pstmt != null) pstmt.close();
-        if (conn != null) conn.close();
     }
 %>
 
 <div class="sidebar">
     <div class="categories-container">
         <% for (Map<String, Object> category : categories) { %>
-        <a href="javascript:void(0);" data-id="<%= category.get("id") %>" onclick="loadSubcategories(this)">
+        <a href="javascript:void(0);" data-id="<%= category.get("id") %>">
             <%= category.get("name") %>
         </a>
         <% } %>
@@ -120,49 +94,41 @@
     <div class="horizontal-nav" id="horizontal-nav">
         <!-- 子分类横向导航栏将在这里显示 -->
     </div>
-    <!-- 在这里添加商品管理相关功能，例如商品列表、添加商品、删除商品等 -->
+    <div class="products-container" id="products-container">
+        <!-- 商品卡片将在这里显示 -->
+    </div>
 </div>
 
-<script>
-    // 预加载所有子分类信息
-    const allSubcategories = <%
-        out.print("[");
-        for (int i = 0; i < subcategories.size(); i++) {
-            Map<String, Object> subcategory = subcategories.get(i);
-            out.print("{id: " + subcategory.get("id") + ", name: '" + subcategory.get("name") + "', category_id: " + subcategory.get("category_id") + "}");
-            if (i < subcategories.size() - 1) {
-                out.print(", ");
-            }
+<script id="all-subcategories" type="application/json">
+<%
+    out.print("[");
+    for (int i = 0; i < subcategories.size(); i++) {
+        Map<String, Object> subcategory = subcategories.get(i);
+        out.print("{\"id\": " + subcategory.get("id") + ", \"name\": \"" + subcategory.get("name") + "\", \"category_id\": " + subcategory.get("category_id") + "}");
+        if (i < subcategories.size() - 1) {
+            out.print(", ");
         }
-        out.print("]");
-    %>;
-
-    function loadSubcategories(element) {
-        const categoryId = element.getAttribute('data-id');
-        const horizontalNav = document.getElementById('horizontal-nav');
-        horizontalNav.innerHTML = ''; // 清空当前显示的横向导航栏
-
-        // 过滤出当前分类的子分类
-        const currentSubcategories = allSubcategories.filter(subcategory => subcategory.category_id === parseInt(categoryId));
-
-        // 显示横向导航栏
-        currentSubcategories.forEach(subcategory => {
-            const subcategoryElement = document.createElement('a');
-            subcategoryElement.href = "javascript:void(0);";
-            subcategoryElement.textContent = subcategory.name;
-            subcategoryElement.setAttribute('data-id', subcategory.id);
-            subcategoryElement.onclick = function() {
-                loadSubcategoryDetails(this);
-            };
-            horizontalNav.appendChild(subcategoryElement);
-        });
     }
+    out.print("]");
+%>
+</script>
 
-    function loadSubcategoryDetails(element) {
-        const subcategoryId = element.getAttribute('data-id');
-        // 这里可以添加逻辑来处理子分类的详细信息
-        alert('子分类ID: ' + subcategoryId);
+<script id="initial-products" type="application/json">
+<%
+    out.print("[");
+    for (int i = 0; i < products.size(); i++) {
+        Map<String, Object> product = products.get(i);
+        out.print("{\"id\": " + product.get("id") +
+                ", \"name\": \"" + product.get("name") + "\"" +
+                ", \"price\": " + product.get("price") +
+                ", \"description\": \"" + product.get("description") + "\"" +
+                ", \"images\": " + product.get("images") + "}");
+        if (i < products.size() - 1) {
+            out.print(", ");
+        }
     }
+    out.print("]");
+%>
 </script>
 
 </body>

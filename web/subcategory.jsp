@@ -39,7 +39,7 @@
 
         // 查询符合 user_id 和 category_id 条件的子分类数据
         sub_pstmt = sub_conn.prepareStatement(
-                "SELECT id, name FROM subcategories WHERE user_id = ? AND category_id = ?"
+                "SELECT id, name FROM subcategories WHERE merchant_id = ? AND category_id = ?"
         );
 
         sub_pstmt.setInt(1, currentUseId);
