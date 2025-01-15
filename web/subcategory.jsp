@@ -88,7 +88,7 @@
             </div>
         <% } %>
 
-        <button class="add-subcategory-button" >+</button>
+        <button id="addSubcategoryButton" class="add-subcategory-button" >+</button>
     </div>
 </div>
 </body>

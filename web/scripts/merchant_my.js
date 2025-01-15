@@ -16,7 +16,6 @@ window.onload = function() {
 
     // sendCategoryData function
     function sendCategoryData(categoryElement) {
-        console.log('Category Clicked');
         var categoryId = categoryElement.getAttribute('data-id');
         var categoryName = categoryElement.querySelector('.category').textContent;
 
@@ -27,8 +26,6 @@ window.onload = function() {
 
         xhr.onreadystatechange = function() {
             if (xhr.readyState === 4 && xhr.status === 200) {
-                console.log(xhr.responseText);
-
 
                 // 确保返回的是正确的 HTML 内容，并替换 modal-content 部分的内容
                 var originSubcategoryModal = document.getElementById("subcategoryModal");
@@ -66,6 +63,27 @@ window.onload = function() {
                     });
                 });
 
+                function deleteSubcategory(id) {
+                    console.log(id);
+                    const xhr = new XMLHttpRequest();
+                    xhr.open("POST", "http://localhost:8080/Curriculum_war_exploded/deleteSubcategory", true);
+                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                    console.log(id);
+                    xhr.onreadystatechange = function () {
+                        if (xhr.readyState === 4 && xhr.status === 200) {
+                            console.log(xhr.responseText);
+                            if (xhr.responseText.includes("成功")) {
+                                // 删除对应的卡片
+                                document.querySelector(`.subcategory-card[data-id="${id}"]`).remove();
+                            } else {
+                                alert("删除失败！");
+                            }
+                        }
+                    };
+
+                    xhr.send("id=" + encodeURIComponent(id));
+                }
+
                 var editButtons = document.querySelectorAll(".edit-button");
                 editButtons.forEach(function (editbutton)  {
                     editbutton.addEventListener("click", function () {
@@ -102,27 +120,6 @@ window.onload = function() {
                     });
                 });
 
-                function deleteSubcategory(id) {
-                    console.log(id);
-                    const xhr = new XMLHttpRequest();
-                    xhr.open("POST", "http://localhost:8080/Curriculum_war_exploded/deleteSubcategory", true);
-                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-                    console.log(id);
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState === 4 && xhr.status === 200) {
-                            console.log(xhr.responseText);
-                            if (xhr.responseText.includes("成功")) {
-                                // 删除对应的卡片
-                                document.querySelector(`.subcategory-card[data-id="${id}"]`).remove();
-                            } else {
-                                alert("删除失败！");
-                            }
-                        }
-                    };
-
-                    xhr.send("id=" + encodeURIComponent(id));
-                }
-
                 function saveChanges(currentIdForEdit, newName) {
                     // 检查名称是否有效
                     if (!newName.trim()) {
@@ -148,6 +145,90 @@ window.onload = function() {
                     xhr.send("id=" + encodeURIComponent(currentIdForEdit) + "&name=" + encodeURIComponent(newName));
                 }
 
+                var addSubcategoryButton = document.getElementById("addSubcategoryButton");
+                addSubcategoryButton.addEventListener("click", function () {
+                    const defaultName = "默认分类";
+                    // 调用后端新增子分类
+                    const xhr = new XMLHttpRequest();
+                    xhr.open("POST", "http://localhost:8080/Curriculum_war_exploded/addSubcategory", true);
+                    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+                    xhr.onreadystatechange = function () {
+                        if (xhr.readyState === 4) {
+                            if (xhr.status === 200) {
+                                // 解析后端返回的 JSON
+                                const response = JSON.parse(xhr.responseText);
+                                if (response.id) {
+                                    // 创建新子分类卡片
+                                    const subcategoriesContainer = document.getElementById("subcategoriesContainer");
+                                    const newCard = document.createElement("div");
+                                    newCard.classList.add("subcategory-card");
+                                    newCard.setAttribute("data-id", response.id);
+                                    newCard.innerHTML = `
+                        <input type="text" class="subcategory-name" value="${response.name}" style="display:none;">
+                        <p>${response.name}</p>
+                        <div class="button-container">
+                            <button class="delete-button">一</button>
+                            <button class="edit-button">🖊</button>
+                        </div>
+                    `;
+                                    subcategoriesContainer.appendChild(newCard);
+
+                                    // 绑定新卡片的删除和编辑事件
+                                    bindCardEvents(newCard);
+                                } else {
+                                    alert("新增子分类失败，请重试！");
+                                }
+                            } else {
+                                alert("请求失败，请检查后端服务！");
+                            }
+                        }
+                    };
+
+                    // 发送请求数据
+                    xhr.send(`category_id=${encodeURIComponent(categoryId)}&name=${encodeURIComponent(defaultName)}`);
+
+                });
+
+                function bindCardEvents(cardElement) {
+                    const deleteButton = cardElement.querySelector(".delete-button");
+                    const editButton = cardElement.querySelector(".edit-button");
+
+                    // 绑定删除按钮事件
+                    deleteButton.addEventListener("click", function () {
+                        const currentIdForDelete = cardElement.getAttribute("data-id");
+                        deleteSubcategory(currentIdForDelete);
+                    });
+
+                    // 绑定编辑按钮事件
+                    editButton.addEventListener("click", function () {
+                        const currentIdForEdit = cardElement.getAttribute("data-id");
+                        const subcategoryNameText = cardElement.querySelector("p");
+                        const subcategoryNameInput = cardElement.querySelector(".subcategory-name");
+
+                        subcategoryNameText.style.display = "none";
+                        subcategoryNameInput.style.display = "block";
+
+                        subcategoryNameInput.onkeypress = function (event) {
+                            if (event.keyCode === 13) {
+                                event.preventDefault();
+                                const newName = subcategoryNameInput.value.trim();
+                                saveChanges(currentIdForEdit, newName);
+                                subcategoryNameText.textContent = newName;
+                                subcategoryNameText.style.display = "block";
+                                subcategoryNameInput.style.display = "none";
+                            }
+                        };
+
+                        subcategoryNameInput.onblur = function () {
+                            const newName = subcategoryNameInput.value.trim();
+                            saveChanges(currentIdForEdit, newName);
+                            subcategoryNameText.textContent = newName;
+                            subcategoryNameText.style.display = "block";
+                            subcategoryNameInput.style.display = "none";
+                        };
+                    });
+                }
 
                 window.onclick = function(event) {
                     if (event.target === subcategoryModal) {
