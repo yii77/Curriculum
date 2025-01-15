@@ -35,9 +35,10 @@
     <span class="label">分类管理</span>
 </div>
 
-<div class="shop-info">
-    <span class="label">商品管理</span>
-</div>
+    <div class="shop-info" onclick="window.location.href='merchant_management.jsp';" style="cursor: pointer;">
+        <span class="label">商品管理</span>
+    </div>
+
 </div>
 
 <%@ include file="category.jsp" %>
