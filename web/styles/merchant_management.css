@@ -1,0 +1,100 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; /* 禁止水平滚动条 */
+}
+
+
+/* 侧边栏样式 */
+.sidebar {
+    height: 100%;
+    width: 20%; /* 占据页面宽度的 20% */
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #f1f1f1;
+    overflow-x: hidden;
+    padding-top: 16px;
+}
+
+.sidebar a {
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    color: #818181;
+    display: block;
+}
+
+.sidebar a:hover {
+    color: black;
+}
+
+.main-content {
+    margin-left: 20%; /* 与 sidebar 的宽度一致 */
+    width: 80%; /* 剩余的页面宽度 */
+    box-sizing: border-box;
+}
+
+/* 横向导航栏样式 */
+.horizontal-nav {
+    background-color: #fccf58;
+    overflow: hidden;
+}
+
+.horizontal-nav a {
+    float: left;
+    display: block;
+    color: #818181;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.horizontal-nav a:hover {
+    background-color: #fccf58;
+    color: black;
+}
+
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* 添加选中状态样式 */
+.selected-category {
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.selected-subcategory {
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+.product-card {
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.product-card h3 {
+    font-size: 1.2em;
+    margin: 0.5em 0;
+}
+
+.product-card p {
+    margin: 0.5em 0;
+}
