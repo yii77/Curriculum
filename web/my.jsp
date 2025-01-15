@@ -41,7 +41,6 @@
 <%
     }
     if(registerPrompt!=null){
-        System.out.println("3");
 %>
         <div id="registerPrompt" class="Prompt">
             <%= registerPrompt %>
