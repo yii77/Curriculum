@@ -97,6 +97,11 @@
     <div class="products-container" id="products-container">
         <!-- 商品卡片将在这里显示 -->
     </div>
+
+    <div class="button-container">
+        <button class="add-button" id="add-button">+</button>
+    </div>
+
 </div>
 
 <script id="all-subcategories" type="application/json">
@@ -131,5 +136,6 @@
 %>
 </script>
 
+<%@ include file="add_project.jsp" %>
 </body>
 </html>
