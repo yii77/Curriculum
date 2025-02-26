@@ -6,11 +6,28 @@ html, body {
     overflow-x: hidden; /* 禁止水平滚动条 */
 }
 
+.back-button {
+    font-size: 23px;
+    color: rgb(1, 1, 1);
+    background-color: #c5bdbd;
+    border: none;
+    width: 100%;
+    height: 51px;
+    margin-top: -16px;
+    text-align: left;
+    padding-left: 15px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background-color: #686868;
+    color: #ffffff;
+}
 
 /* 侧边栏样式 */
 .sidebar {
     height: 100%;
-    width: 20%; /* 占据页面宽度的 20% */
+    width: 11%; /* 占据页面宽度的 20% */
     position: fixed;
     z-index: 1;
     top: 0;
@@ -32,8 +49,8 @@ html, body {
 }
 
 .main-content {
-    margin-left: 20%; /* 与 sidebar 的宽度一致 */
-    width: 80%; /* 剩余的页面宽度 */
+    margin-left: 11%; /* 与 sidebar 的宽度一致 */
+    width: 89%; /* 剩余的页面宽度 */
     box-sizing: border-box;
 }
 
@@ -98,3 +115,31 @@ html, body {
 .product-card p {
     margin: 0.5em 0;
 }
+
+.button-container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中（如果有其他内容） */
+    margin-top: 20px; /* 与上方内容保持距离 */
+}
+
+.add-button {
+    width: 60px; /* 按钮宽度 */
+    height: 60px; /* 按钮高度 */
+    background-color: #007BFF; /* 蓝色背景 */
+    color: #fff; /* 白色文字 */
+    font-size: 30px; /* 加号字体大小 */
+    border: none; /* 去掉边框 */
+    border-radius: 50%; /* 圆形按钮 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+    cursor: pointer; /* 鼠标指针样式 */
+    transition: background-color 0.3s ease; /* 背景颜色过渡 */
+    position: fixed;
+    bottom: 20px; /* 距离页面底部的距离 */
+    z-index: 1000; /* 确保按钮在其他内容之上 */
+}
+
+.add-button:hover {
+    background-color: #0056b3; /* 鼠标悬浮时颜色 */
+}
+

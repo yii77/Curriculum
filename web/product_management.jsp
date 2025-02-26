@@ -5,8 +5,8 @@
 <html>
 <head>
     <title>商品管理</title>
-    <link rel="stylesheet" href="styles/merchant_management.css">
-    <script src="scripts/merchant_management.js" defer></script>
+    <link rel="stylesheet" href="styles/product_management.css">
+    <script src="scripts/product_management.js" defer></script>
 </head>
 <body>
 
@@ -81,6 +81,7 @@
 %>
 
 <div class="sidebar">
+    <button onclick="location.href='merchant_my.jsp';" class="back-button">返回</button>
     <div class="categories-container">
         <% for (Map<String, Object> category : categories) { %>
         <a href="javascript:void(0);" data-id="<%= category.get("id") %>">

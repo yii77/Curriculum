@@ -12,7 +12,24 @@
     <link rel="stylesheet" href="styles/my-modal.css">
 </head>
 <body>
-
+<%
+    String errorRegisterPrompt=(String) request.getAttribute("errorRegisterPrompt");
+    String registerPrompt=(String) request.getAttribute("registerPrompt");
+    if(errorRegisterPrompt!=null){
+%>
+        <div id="registerErrorPrompt" class="Prompt">
+            <%= errorRegisterPrompt %>
+        </div>
+<%
+    }
+    if(registerPrompt!=null){
+%>
+        <div id="registerPrompt" class="Prompt">
+            <%= registerPrompt %>
+        </div>
+<%
+    }
+%>
     <!-- 注册弹窗 -->
     <div id="registerModal" class="modal">
     <div class="modal-content">
@@ -33,6 +50,7 @@
             <div class="form-group submit-row">
                 <input type="submit" value="注册" />
             </div>
+            <input type="hidden" name="backTo" id="backTo" value="" />
         </form>
     </div>
     </div>

@@ -44,6 +44,52 @@
         <url-pattern>/merchant</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>GetProductsBYCategoryServlet</servlet-name>
+        <servlet-class>Curriculum.GetProductsBYCategoryServlet</servlet-class>
+    </servlet>
 
+    <servlet-mapping>
+        <servlet-name>GetProductsBYCategoryServlet</servlet-name>
+        <url-pattern>/getProductsBYCategoryServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>GetProductBYIdServlet</servlet-name>
+        <servlet-class>Curriculum.GetProductBYIdServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>GetProductBYIdServlet</servlet-name>
+        <url-pattern>/getProductBYIdServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddToCartServlet</servlet-name>
+        <servlet-class>Curriculum.AddToCartServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddToCartServlet</servlet-name>
+        <url-pattern>/addToCartServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CheckLoginServlet</servlet-name>
+        <servlet-class>Curriculum.CheckLoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CheckLoginServlet</servlet-name>
+        <url-pattern>/checkLogin</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>GetCartItemsServlet</servlet-name>
+        <servlet-class>Curriculum.GetCartItemsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GetCartItemsServlet</servlet-name>
+        <url-pattern>/getCartItems</url-pattern>
+    </servlet-mapping>
 
 </web-app>

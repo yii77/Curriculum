@@ -10,10 +10,10 @@ public class RegisterServlet extends HttpServlet{
             throws ServletException, IOException {
         String account = request.getParameter("register_account");
         String password = request.getParameter("register_password");
-
+        String backTo = request.getParameter("backTo");
         if (!isValidAccount(account)) {
             request.setAttribute("errorRegisterPrompt", "账号格式输入错误，请重新输入！");
-            request.getRequestDispatcher("my.jsp").forward(request, response);
+            request.getRequestDispatcher(backTo).forward(request, response);
             return;
         }
 
@@ -25,7 +25,7 @@ public class RegisterServlet extends HttpServlet{
             ResultSet rs = pstmt.executeQuery();
             if(rs.next()){//如果存在
                 request.setAttribute("errorRegisterPrompt", "该账户已被注册，换一个吧~");
-                request.getRequestDispatcher("my.jsp").forward(request, response);
+                request.getRequestDispatcher(backTo).forward(request, response);
             }else {//如果不存在，插入
 
                 String sqlInsert = "INSERT INTO users (account, password) VALUES (?, ?)";
@@ -34,7 +34,7 @@ public class RegisterServlet extends HttpServlet{
                 pstmtInsert.setString(2, password);
                 pstmtInsert.executeUpdate();
                 request.setAttribute("registerPrompt", "注册成功，去登录吧~");
-                request.getRequestDispatcher("my.jsp").forward(request, response);
+                request.getRequestDispatcher(backTo).forward(request, response);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);

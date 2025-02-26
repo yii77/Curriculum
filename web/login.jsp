@@ -9,6 +9,14 @@
 <body>
 
 <%
+    String errorLogin=(String) request.getAttribute("errorLoginPrompt");
+    if(errorLogin!=null){
+%>
+<div id="loginPrompt" class="Prompt">
+    <%= errorLogin %>
+</div>
+<%
+    }
     String account = "";
     String password = "";
     Cookie[] cookies = request.getCookies();
@@ -45,14 +53,21 @@
                 <label for="savePassword">是否记住密码：</label>
                 <input type="checkbox" id="savePassword" name="savePassword" <%= request.getAttribute("savedUsername") != null ? "checked" : "" %> />
             </div>
+            <input type="hidden" name="redirectTo" id="redirectTo" value="" />
+            <input type="hidden" name="productId" id="productId" value="" />
             <div class="form-group submit-row">
                 <input type="submit" value="登录" />
             </div>
+
+
         </form>
         <span>未注册账号？ <a id="register-btn" >注册</a></span>
 
+
+
     </div>
 </div>
+
 
 </body>
 </html>

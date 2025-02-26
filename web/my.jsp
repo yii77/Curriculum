@@ -21,34 +21,6 @@
     Object avatarPath = session.getAttribute("avatarPath");
 %>
 
-<%--输出提示语句--%>'
-<%
-    String errorLogin=(String) request.getAttribute("errorLoginPrompt");
-    if(errorLogin!=null){
-%>
-        <div id="loginPrompt" class="Prompt">
-            <%= errorLogin %>
-        </div>
-<%
-    }
-    String errorRegisterPrompt=(String) request.getAttribute("errorRegisterPrompt");
-    String registerPrompt=(String) request.getAttribute("registerPrompt");
-    if(errorRegisterPrompt!=null){
-%>
-        <div id="registerErrorPrompt" class="Prompt">
-            <%= errorRegisterPrompt %>
-        </div>
-<%
-    }
-    if(registerPrompt!=null){
-%>
-        <div id="registerPrompt" class="Prompt">
-            <%= registerPrompt %>
-        </div>
-<%
-    }
-%>
-
 <div class="user-info">
     <% if (userId == null) { %>
     <!-- 未登录 -->
@@ -65,6 +37,10 @@
     </div>
     <button class="btn" onclick="window.location.href='information.jsp';">更多</button>
     <% } %>
+</div>
+
+<div id="message-container" class="message-container" style="display: none;">
+    <p id="message-text"></p>
 </div>
 
 <%@ include file="login.jsp" %>

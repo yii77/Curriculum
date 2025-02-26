@@ -12,7 +12,7 @@ public class LoginServlet extends HttpServlet {
         String account = request.getParameter("login_account");
         String password = request.getParameter("login_password");
         String savePassword = request.getParameter("savePassword");  // 获取“记住密码”复选框的值
-
+        String redirectTo = request.getParameter("redirectTo");
         String nickname = "momo";
         String avatarPath = "styles/avatars/default-avatar.jpg";
 
@@ -26,37 +26,37 @@ public class LoginServlet extends HttpServlet {
                 //如果账号存在，保存id至session
                 int userId = rs.getInt("id");
                 HttpSession session = request.getSession();
+                System.out.println("Login Session ID: " + (session != null ? session.getId() : "No session"));
                 session.setAttribute("userId", userId);
                 session.setAttribute("account",account);
 
-                if ("on".equals(savePassword)) {
-                    Cookie accountCookie = new Cookie("accountCookie", account);
-                    Cookie passwordCookie = new Cookie("passwordCookie", password);
 
-                    // 设置 Cookie 有效期为 30 天
-                    accountCookie.setMaxAge(60 * 60 * 24 * 30);  // 30 天
-                    passwordCookie.setMaxAge(60 * 60 * 24 * 30);  // 30 天
+                Cookie accountCookie = new Cookie("accountCookie", account);
+                Cookie passwordCookie = new Cookie("passwordCookie", password);
 
-                    // 设置 Cookie 的路径为整个应用
+// 设置 Cookie 有效期为 30 天
+                accountCookie.setMaxAge(60 * 60 * 24 * 30);  // 30 天
+                passwordCookie.setMaxAge(60 * 60 * 24 * 30);  // 30 天
+                accountCookie.setPath("/");
+                passwordCookie.setPath("/");
+
+                response.addCookie(accountCookie);
+                response.addCookie(passwordCookie);
+
+// 如果未勾选“记住密码”，则删除之前保存的 Cookie
+                if (!"on".equals(savePassword)) {
+                    accountCookie = new Cookie("accountCookie", "");
+                    passwordCookie = new Cookie("passwordCookie", "");
+
+                    accountCookie.setMaxAge(0);  // 删除 Cookie
+                    passwordCookie.setMaxAge(0);  // 删除 Cookie
                     accountCookie.setPath("/");
                     passwordCookie.setPath("/");
 
                     response.addCookie(accountCookie);
                     response.addCookie(passwordCookie);
-                } else
-                {
-                    // 如果未勾选“记住密码”，则删除之前保存的 Cookie
-                    Cookie usernameCookie = new Cookie("usernameCookie", "");
-                    Cookie passwordCookie = new Cookie("passwordCookie", "");
-                    usernameCookie.setMaxAge(0);  // 删除 Cookie
-                    passwordCookie.setMaxAge(0);  // 删除 Cookie
-
-                    usernameCookie.setPath("/");
-                    passwordCookie.setPath("/");
-
-                    response.addCookie(usernameCookie);
-                    response.addCookie(passwordCookie);
                 }
+
 
                 // 判断是否是商家
                 boolean isMerchant = checkMerchant(conn, userId,session);
@@ -86,12 +86,12 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("isMember",isMember);
                 session.setAttribute("nickname",nickname);
                 session.setAttribute("avatarPath",avatarPath);
-                request.getRequestDispatcher("my.jsp").forward(request, response);
+                request.getRequestDispatcher(redirectTo).forward(request, response);
 
             }else {
                 //如果错误
                 request.setAttribute("errorLoginPrompt", "用户名或密码错误，请重试！");
-                request.getRequestDispatcher("my.jsp").forward(request, response);
+                request.getRequestDispatcher(redirectTo).forward(request, response);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);

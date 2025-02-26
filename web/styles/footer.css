@@ -37,20 +37,17 @@ html, body {
 #footer a.active {
     font-weight: bold !important;
 
-    color: #c92828; /* 激活链接的文字颜色 */
+    color: #08622d; /* 激活链接的文字颜色 */
     background-color: transparent; /* 保持背景透明 */
 }
 
 /* 图标样式 */
 #footer a[href="index.jsp"] {
-    background-image: url('icon/home.jpg'); /* 主页图标 */
-}
-#footer a[href="message.jsp"] {
-    background-image: url('icon/home.jpg'); /* 消息图标 */
+    background-image: url('icon/home.png'); /* 主页图标 */
 }
 #footer a[href="cart.jsp"] {
-    background-image: url('icon/home.jpg'); /* 购物车图标 */
+    background-image: url('icon/cart.png'); /* 购物车图标 */
 }
 #footer a[href="my.jsp"] {
-    background-image: url('icon/home.jpg'); /* 我的图标 */
+    background-image: url('icon/my.png'); /* 我的图标 */
 }

@@ -5,6 +5,10 @@ window.onload = function() {
     var loginModal = document.getElementById("loginModal");
     var loginSpan = document.getElementsByClassName("login-close")[0];
 
+    document.getElementById("redirectTo").value = decodeURIComponent("my.jsp");
+    document.getElementById("backTo").value = decodeURIComponent("my.jsp");
+
+
     loginBtn.onclick = function() {
         loginModal.style.display = "block";
     }
@@ -17,11 +21,9 @@ window.onload = function() {
     var loginPrompt = document.getElementById("loginPrompt");
 
     if (loginPrompt && loginPrompt.innerHTML.trim() !== "") {
-        loginPrompt.style.display = "block";
         loginModal.style.display = "block";
-        setTimeout(function() {
-            loginPrompt.style.display = "none";
-        }, 3000); // 3000毫秒后执行，即3秒
+        showMessage((loginPrompt.innerHTML))
+
     }
 
 
@@ -40,26 +42,19 @@ window.onload = function() {
         loginModal.style.display = "block";
     }
 
-
-
     //输出错误注册信息，并显示注册弹窗
     var registerErrorPrompt = document.getElementById("registerErrorPrompt");
     if (registerErrorPrompt && registerErrorPrompt.innerHTML.trim() !== "") {
-        registerErrorPrompt.style.display = "block";
         registerModal.style.display = "block";
-        setTimeout(function() {
-            registerErrorPrompt.style.display = "none";
-        }, 3000); // 3000毫秒后执行，即3秒
+        showMessage((registerErrorPrompt.innerHTML))
     }
 
     //输出成功注册信息，并显示登录弹窗
     var registerPrompt = document.getElementById("registerPrompt");
     if (registerPrompt && registerPrompt.innerHTML.trim() !== "") {
-        registerPrompt.style.display = "block";
         loginModal.style.display = "block";
-        setTimeout(function() {
-            registerPrompt.style.display = "none";
-        }, 3000); // 3000毫秒后执行，即3秒
+        showMessage((registerPrompt.innerHTML))
+
     }
 
 
@@ -72,4 +67,18 @@ window.onload = function() {
             loginModal.style.display = "block";
         }
     }
+
+    function showMessage(message) {
+        var messageContainer = document.getElementById("message-container");
+        var messageText = document.getElementById("message-text");
+
+        messageText.textContent = message;
+        messageContainer.style.display = "block";
+
+        // 2秒后隐藏提示信息
+        setTimeout(function() {
+            messageContainer.style.display = "none";
+        }, 3000);  // 3秒后隐藏提示
+    }
+
 };

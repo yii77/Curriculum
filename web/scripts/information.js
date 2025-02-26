@@ -97,6 +97,7 @@ window.onload = function() {
             for(var i = 0 ; i<addressRows.length ; i++) {
                 (function(index) {
                     addressRows[index].onclick = function () {
+                        console.log('Address clicked', this);
                         showAddressModal.style.display = "none";
                         var name = this.getElementsByClassName('info-item')[0].textContent.split('：')[1];
                         var phoneNumber = this.getElementsByClassName('info-item')[1].textContent.split('：')[1];
